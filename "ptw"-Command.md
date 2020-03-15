@@ -19,8 +19,8 @@ $ cc -o ptw ptw.c
 Then, the command named "ptw" will be born.
 > これにより、ptwというコマンドが生成する。
 
-3) Try the following command to make sure ptw works correctly.
-> 次のコードを試して、ptwが正しく動作することを確かめてみよ。
+3) Try and compare the following commands to make sure ptw works correctly.
+> 次のコードを実行し、比べてみることにより、ptwが正しく動作することを確かめてみよ。
 
 ```sh
 # Failure (with stdbuf)
