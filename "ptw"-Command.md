@@ -16,8 +16,8 @@
 $ cc -o ptw ptw.c
 ```
 
-Then, the command named "ptw" will be born.
-> これにより、ptwというコマンドが生成する。
+Then, the command named "ptw" (pseudo terminal wrapper) will be born.
+> これにより、ptw（疑似端末ラッパー）というコマンドが生成される。
 
 3) Try and compare the following commands to make sure ptw works correctly.
 > 次のコードを実行し、比べてみることにより、ptwが正しく動作することを確かめてみよ。
@@ -58,8 +58,8 @@ Therefore, the buffering mode that stdbuf set is overwritten if the target comma
 ## The Reason Why ptw Can Change the Buffering Mode Even for Such Commands
 > ptwがそのようなコマンドに対してもバッファリングモードを変更できる理由
 
-The functions of the <stdio.h> library change the default buffering mode depending on where the command which includes  its library is located. In the case which it is in the head or middle of the pipeline, the default is in full-buffering mode. In the case which is in the terminal, line-buffering mode. The commands which manage buffering mode on their own also follow the custom.
-> 標準入出力ライブラリー<stdio.h>に収録されている標準出力へ書き出す各種関数は、そのライブラリーをインクルードしたコマンドがパイプラインの開始端や途中にあるか、あるいは終端にあるかでデフォルトの設定を替えます。前者の場合はフルバッファリングモード、後者の場合はラインバッファリングモードになります。そしてバッファリングモードを自己管理しているコマンドの多くも、この慣習に従います。
+The functions of the <stdio.h> library decide the default buffering mode depending on where the command which includes  its library is located. In the case which it is in the head or middle of the pipeline, the default is in full-buffering mode. In the case which is in the terminal, line-buffering mode. The commands which manage buffering mode on their own also follow the custom.
+> 標準入出力ライブラリー<stdio.h>に収録されている標準出力へ書き出す各種関数は、そのライブラリーをインクルードしたコマンドがパイプラインの開始端や途中にあるか、あるいは終端にあるかでデフォルトの動作を替えます。前者の場合はフルバッファリングモード、後者の場合はラインバッファリングモードになります。そしてバッファリングモードを自己管理しているコマンドの多くも、この慣習に従います。
 
 So, ptw command cheats the target command with a pseudo-terminal (PTY). At first, ptw makes a PTY, which is connected to the standard output. Then, ptw replaces the standard output for the target with the PTY, and finally executes the target command. The target command recognizes which the target itself is located at the end of the pipeline because the standard output seems to be a terminal. As a result, the target command sends data in line buffering mode. That is the mechanism of ptw.
 > そこでptwコマンドは、疑似ターミナル（PTY）を使ってターゲットコマンドを騙します。 まずptwは、標準出力に接続されたPTYを作成し、次にターゲットコマンド用の標準出力をPTYにすり替え、ターゲットコマンドを起動します。 ターゲットコマンドは、自分に与えられた標準出力がターミナルのように見えるため、自分がパイプラインの最後にあると思い込みます。 その結果、そのコマンドはラインバッファリングモードでデータを送信します。 これがptwのメカニズムです。
