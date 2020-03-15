@@ -33,8 +33,8 @@ $ (i=0; while [ $i -lt 2 ]; do echo $i; sleep 1; i=$((i+1)); done; echo $i) | ./
 ## The Reason Why stdbuf Fails to Change the Buffering Mode
 > stdbufがバッファリングモード変更に失敗する理由
 
-Commands on which stdbuf doesn't work set buffering mode themselves. And almost all of them give us some ways to change the buffering mode. Here are some examples.
-> stdbufの効かないコマンドは自分自身でバッファリングモードを管理しています。そしてそれらのほとんどは、バッファリングモードをユーザーが変更できるようになっています。例をいくつか示します。
+Most of commands on which stdbuf doesn't work set buffering mode themselves. And almost all of them give us some ways to change the buffering mode. Here are some examples.
+> stdbufの効かないコマンドの多くは自分自身でバッファリングモードを管理しています。そしてそれらのほとんどは、バッファリングモードをユーザーが変更できるようになっています。例をいくつか示します。
 
 * Perl
   * Set the built-in variable "`$|`" to 1 if you want Perl to work in Line-buffering mode.
