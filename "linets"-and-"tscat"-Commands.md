@@ -10,7 +10,7 @@ Today, I introduce two useful commands for that scene. One of them is a standard
 ## About the Two Commands
 > コマンドの紹介
 
-### "linets" -- Add Each Line Timestamp
+### ["linets"](../blob/master/C_SRC/linets.c) -- Add Each Line Timestamp
 > "linets" ― 各行にタイムスタンプを付与するコマンド
 
 This command receives text data from files or the standard input (stdin), and immediately sends them to the standard output (stdout). However, it inserts a timestamp into the head of each line before sending it. The timestamp each means the time when the line came to the command.
@@ -45,10 +45,10 @@ $ cat /dev/ttyS1 | linets -Z3
       :
 ```
 
-See the command help or [the source file on GitHub](https://github.com/ShellShoccar-jpn/misc-tools/blob/master/C_SRC/linets.c) for more detail.
-> 詳細は、コマンドヘルプまたは[GitHub上のソースファイル](https://github.com/ShellShoccar-jpn/misc-tools/blob/master/C_SRC/linets.c)を見てください。
+See the command help or [the source file on GitHub](../blob/master/C_SRC/linets.c) for more detail.
+> 詳細は、コマンドヘルプまたは[GitHub上のソースファイル](../blob/master/C_SRC/linets.c)を見てください。
 
-### "tscat" -- Timestamp conscious cat command
+### ["tscat"](../blob/master/C_SRC/tscat.c) -- Timestamp conscious cat command
 > "tscat" ― タイムスタンプを考慮したcatコマンド
 
 This command receives the timestamp-labeled text data and sends them by each line to the standard output (stdout) with waiting until the time the timestamp says and cutting the timestamp. Here is the simplest example.
@@ -99,6 +99,9 @@ $
 
 This option is useful for reproducing the timing anytime you want.
 > 最初にdateコマンドで日時を確認し、次のcatコマンドではその日時より明らかに未来の日時を指定しています。"`-Z`"オプションを付けたことにより1行目が直ちに出力され、以下、1秒後、さらにその9秒後に出力されます。このオプションはとても有用で、過去に記録したタイミングをいつでも再現する目的にも使えます。
+
+See the command help or [the source file on GitHub](../blob/master/C_SRC/tscat.c) for more detail.
+> 詳細は、コマンドヘルプまたは[GitHub上のソースファイル](../blob/master/C_SRC/tscat.c)を見てください。
 
 ## Combination Techniques of "linets" and "tscat"
 > "linets"と"tscat"の組み合わせによるテクニック
