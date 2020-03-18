@@ -48,7 +48,7 @@ $ cat /dev/ttyS1 | linets -Z3
 See the command help or [the source file on GitHub](../blob/master/C_SRC/linets.c) for more detail.
 > 詳細は、コマンドヘルプまたは[GitHub上のソースファイル](../blob/master/C_SRC/linets.c)を見てください。
 
-### ["tscat"](../blob/master/C_SRC/tscat.c) -- Timestamp conscious cat command
+### ["tscat"](../blob/master/C_SRC/tscat.c) -- Timestamp Conscious cat Command
 > "tscat" ― タイムスタンプを考慮したcatコマンド
 
 This command receives the timestamp-labeled text data and sends them by each line to the standard output (stdout) with waiting until the time the timestamp says and cutting the timestamp. Here is the simplest example.
