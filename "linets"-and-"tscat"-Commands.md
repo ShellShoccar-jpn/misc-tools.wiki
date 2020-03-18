@@ -112,7 +112,7 @@ In this article, I'll show you two techniques.
 ### Record the timing and Reproduce It Later
 > タイミングの記録と再生
 
-Now, imagine a robot in which you can control it with text messages and a command "`robot_controller`." You can receive the ordering message from a TTY special file "`/dev/ttyS1`." And you can control the robot with sending the message to the controller command as follows.
+Now, imagine a robot in which you can control it with text messages and a command "`robot_controller`." You can receive the ordering message from a TTY special file "`/dev/ttyS1`." And you can control the robot by sending the message to the controller command as follows.
 > 今、手元にとあるロボットがあるとします。そしてそのロボットは、テキストメッセージによる命令を、"`robot_controller`"というコマンドに流し込むことによって操縦します。一方、その操作用のメッセージは今、"`/dev/ttyS1`"から送られてくることになっており、従って次のようにして操縦できます。
 
 ```sh
