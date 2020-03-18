@@ -13,7 +13,7 @@
 > それを次のようにコンパイルせよ。
 
 ```sh
-$ cc -o ptw ptw.c
+$ cc -O3 -o ptw ptw.c
 ```
 
 Then, the command named "ptw" (pseudo terminal wrapper) will be born.
