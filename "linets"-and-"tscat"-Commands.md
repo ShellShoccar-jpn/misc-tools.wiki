@@ -11,7 +11,7 @@ Today, I introduce two useful commands for that scene. One of them is a standard
 > コマンドの紹介
 
 ### ["linets"](../blob/master/C_SRC/linets.c) -- Add Each Line Timestamp
-> "linets" ― 各行にタイムスタンプを付与するコマンド
+> ["linets"](../blob/master/C_SRC/linets.c) ― 各行にタイムスタンプを付与するコマンド
 
 This command receives text data from files or the standard input (stdin), and immediately sends them to the standard output (stdout). However, it inserts a timestamp into the head of each line before sending it. The timestamp each means the time when the line came to the command.
 > このコマンドは標準入力からデータを受け取り、そして直ちに標準出力にそれらを送り出します。ただし、送り出す前に、それら各行がコマンドに到来した日時のタイムスタンプを付与するようになっています。
@@ -49,7 +49,7 @@ See the command help or [the source file on GitHub](../blob/master/C_SRC/linets.
 > 詳細は、コマンドヘルプまたは[GitHub上のソースファイル](../blob/master/C_SRC/linets.c)を見てください。
 
 ### ["tscat"](../blob/master/C_SRC/tscat.c) -- Timestamp Conscious cat Command
-> "tscat" ― タイムスタンプを考慮したcatコマンド
+> ["tscat"](../blob/master/C_SRC/tscat.c) ― タイムスタンプを考慮したcatコマンド
 
 This command receives the timestamp-labeled text data and sends them by each line to the standard output (stdout) with waiting until the time the timestamp says and cutting the timestamp. Here is the simplest example.
 > このコマンドは、各行の先頭にタイムスタンプが付与されたテキストデータを受け取り、それを標準出力に書き出しますが、タイムスタンプが示す時刻になるまで待機するのと、そのタイムスタンプ文字列を除去するという動作をします。もっとも単純な例は次のとおりです。
