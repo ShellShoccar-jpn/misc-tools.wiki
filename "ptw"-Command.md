@@ -1,5 +1,5 @@
 # How to Enable Line-buffering Mode Even for commands with Which stdbuf Doesn't Work, Such as Perl, Python
-> stdbufが効かないコマンド（PerlやPython等）にラインバッファリングをさせる方法
+> stdbufが効かないコマンド（PerlやPython等）にもラインバッファリングをさせる方法
 
 ## To Go Straight to the Bottom Line
 > 結論から言うと……
