@@ -1,8 +1,8 @@
 # How to Record and Reproduce the Data Flow Timing in the Standard I/O
 > 標準入出力上のデータの流れるタイミングを記録・再生する方法
 
-Imagine you have an IoT device that sends ordering text messages intermittently via a special file like /dev/tty. Or imagine the ordering messages come from the Internet, and you receive them with like cURL, Netcat, MQTT, and so forth. And now you have to develop a program which operates some system by the messages. To debug the program, don't you hope that the messages always come with the completely same timing?
-> 例えば何らかのIoTデバイスがあるとします。そしてそれは、/dev/ttyのような特殊ファイルからメッセージが送られる形式の場合もあります。あるいは、ネットワーク上からcURLやNetcat、MQTTなどで取得する場合もあります。そしてあなたは今、そのデバイスからのデータを取り込んで何らかの動作をするシステムのプログラムを開発する立場にあるとしましょう。そんな時、あなたは届くデータのタイミングが再現できたら嬉しいと思いませんか?
+Imagine you have an IoT device that sends ordering text messages intermittently via a special file like /dev/tty. Or imagine the ordering messages come from the Internet, and you receive them with like cURL, netcat, MQTT, and so forth. And now you have to develop a program which operates some system by the messages. To debug the program, don't you hope that the messages always come with the completely same timing?
+> 例えば何らかのIoTデバイスがあるとします。そしてそれは、/dev/ttyのような特殊ファイルからメッセージが送られる形式の場合もあります。あるいは、ネットワーク上からcURLやnetcat、MQTTなどで取得する場合もあります。そしてあなたは今、そのデバイスからのデータを取り込んで何らかの動作をするシステムのプログラムを開発する立場にあるとしましょう。そんな時、あなたは届くデータのタイミングが再現できたら嬉しいと思いませんか?
 
 Today, I introduce two useful commands for that scene. One of them is a standard I/O timing recorder "linets." And the other is a timing reproducer "tscat."
 > 今日はそういう場面で役立つ2つのコマンドを紹介します。一つは、"linets"という標準入出力を流れるデータのタイミングを記録するコマンド。もう一つは、"tscat"というそのタイミングを再現するコマンドです。
