@@ -42,12 +42,6 @@ Most of commands on which stdbuf doesn't work set buffering mode themselves. And
 * Python
   * If you execute python with the "`-u`" option when starting it, it doesn't buffer data at all.
   * "`-u`"オプション付きでpythonを起動すると、バッファリングを完全にしなくなります。
-* GNU AWK
-  * Exec the function "`fflush()`" at every timing you want to flush out the buffered string.
-  * バッファリングされた文字列をフラッシュしたいタイミングになったら、その都度"`fflush()`"を実行します。
-* mawk
-  * Execute mawk with "`-W interactive`" option when starting it, if you want it to work in Line-buffering mode.
-  * mawkをラインバッファリングモードで動かしたい場合は、"`-W interactive`"というオプションを付けて起動します。
 
 The timing when stdbuf command switches the buffering mode is before starting the target command. Thus, stdbuf switches the buffering mode at first and start the command.
 > stdbufコマンドがバッファリングモードを切り替えるタイミングは、対象コマンドの起動前です。つまり、stdbufはまずバッファリングモードを切り替えてからコマンドを起動します。
@@ -63,3 +57,12 @@ The functions of the <stdio.h> library decide the default buffering mode dependi
 
 So, ptw command cheats the target command with a pseudo-terminal (PTY). At first, ptw makes a PTY, which is connected to the standard output. Then, ptw replaces the standard output for the target with the PTY, and finally executes the target command. The target command assumes that the target itself is located at the end of the pipeline because the standard output seems to be a terminal. As a result, the target command sends data in line buffering mode. That is the mechanism of ptw.
 > そこでptwコマンドは、疑似ターミナル（PTY）を使ってターゲットコマンドを騙します。 まずptwは、標準出力に接続されたPTYを作成し、次にターゲットコマンド用の標準出力をPTYにすり替え、ターゲットコマンドを起動します。 ターゲットコマンドは、自分に与えられた標準出力がターミナルのように見えるため、自分がパイプラインの最後にあると思い込みます。 その結果、そのコマンドはラインバッファリングモードでデータを送信します。 これがptwのメカニズムです。
+
+## Limitations
+> 技術的制約
+
+Even this command, it is not effective against such as the following commands.
+> このコマンドをもってしても、次のようなコマンドには効果がありません。
+
+* Commands which don't use the <stdio.h> library. That is because ptw is to cheat the <stdio.h> buffer and the like in the first place.
+> <stdio.h>ライブラリーを使用していないコマンド。そもそもptwは、<stdio.h>やそれに類する動作をするバッファーを騙すという動作原理をとるからです。
