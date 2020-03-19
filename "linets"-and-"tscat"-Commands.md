@@ -121,7 +121,7 @@ $ cat /dev/ttyS1           | <== The source of ordering messages
 ```
 
 At first, insert three commands between "`cat`" and "`robot_controller`." Then you can record the timing when each message has sent into the file "`data_with_timing.txt`." Note that "ptw," which is before the "sed", is the command to avoid the full-buffering mode. See [its article]("ptw"-Command) for more detail.
-> まず最初に、上記の"`cat`"と"`robot_controller`"コマンドの間に、次の3つのコマンドを挿みましょう。1つ目のlinetsはミリ秒までの時刻を付与しています。2つ目のteeコマンドはその結果、各行がそれぞれ何時送られてきたかというタイミング情報の付加されれた情報を"`data_with_timing.txt`"というファイルに書き出しています。3つ目のsedコマンドは、タイムスタンプ情報を除去するためのものです。なお、そのsedコマンドの手前にあるptwというコマンドは、フルバッファリングモードを回避するためのものです。詳しくは、[ptwコマンドの記事]("ptw"-Command)を見てください。
+> まず最初に、上記の"`cat`"と"`robot_controller`"コマンドの間に、次の3つのコマンドを挿みましょう。1つ目のlinetsはミリ秒までの時刻を付与しています。2つ目のteeコマンドはその結果、各行がそれぞれ何時送られてきたかというタイミング情報の付加されれたデータを"`data_with_timing.txt`"というファイルに書き出しています。3つ目のsedコマンドは、タイムスタンプ情報を除去するためのものです。なお、そのsedコマンドの手前にあるptwというコマンドは、フルバッファリングモードを回避するためのものです。詳しくは、[ptwコマンドの記事]("ptw"-Command)を見てください。
 
 ```sh
 $ cat /dev/ttyS1           |
