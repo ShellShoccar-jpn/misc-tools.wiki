@@ -64,5 +64,8 @@ So, ptw command cheats the target command with a pseudo-terminal (PTY). At first
 Even this command, it is not effective against such as the following commands.
 > このコマンドをもってしても、次のようなコマンドには効果がありません。
 
-* Commands which don't use the <stdio.h> library. That is because ptw is to cheat the <stdio.h> buffer and the like in the first place.
-> <stdio.h>ライブラリーを使用していないコマンド。そもそもptwは、<stdio.h>やそれに類する動作をするバッファーを騙すという動作原理をとるからです。
+* Commands which don't use the <stdio.h> library. That is because ptw is to cheat the <stdio.h> buffer and the like with their habits in the first place.
+> <stdio.h>ライブラリーを使用していないコマンド。そもそもptwは、<stdio.h>やそれに類する動作をするバッファーの修正を逆手に取って騙すという動作原理をとるからです。
+
+* Commands which don't care where they are placed on the pipeline even though they use <stdio.h>. For example, mawk is one of them. It always works on full-buffering mode unless the option "`-W interactive`" is given.
+> <stdio.h>ライブラリーを使用してはいるが、自分がパイプラインのどこに配置されているのかを気にしないコマンド。mawkなどがその例で、これは"`-W interactive`"というオプションが与えられない限り、常にフルバッファリングモードで動作します。
