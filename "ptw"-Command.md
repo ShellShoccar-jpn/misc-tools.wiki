@@ -1,5 +1,7 @@
 # How to Enable Line-buffering Mode Even for commands with Which stdbuf Doesn't Work, Such as Perl, Python
 
+Japanese document is [here](ptw%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89).（日本語版は[こちら](ptw%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)）
+
 ## To Go Straight to the Bottom Line
 
 1) Download this
