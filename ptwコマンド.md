@@ -1,5 +1,7 @@
 # stdbufが効かないコマンド（PerlやPython等）にもラインバッファリングをさせる方法
 
+英語版は[こちら](%22ptw%22-Command)（English document is [here](%22ptw%22-Command).）
+
 ## 結論から言うと…
 
 1. 次のファイルをダウンロードせよ。
