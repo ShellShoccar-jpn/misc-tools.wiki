@@ -103,7 +103,7 @@ This option is useful for reproducing the timing anytime you want.
 See the command help or [the source file on GitHub](../blob/master/C_SRC/tscat.c) for more detail.
 > 詳細は、コマンドヘルプまたは[GitHub上のソースファイル](../blob/master/C_SRC/tscat.c)を見てください。
 
-## Combination Techniques of "linets" and "tscat"
+## Combination Techniques with "linets" and "tscat"
 > "linets"と"tscat"の組み合わせによるテクニック
 
 In this article, I'll show you two techniques.
