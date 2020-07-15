@@ -1,6 +1,6 @@
 # How to Record and Reproduce the Data Flow Timing in the Standard I/O
 
-Japanese document is [here](lints%E3%81%A8tscat%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89).（日本語版は[こちら](lints%E3%81%A8tscat%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)）
+Japanese document is [here](linets%E3%81%A8tscat%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89).（日本語版は[こちら](linets%E3%81%A8tscat%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)）
 
 Imagine you have an IoT device that sends ordering text messages intermittently via a special file like /dev/tty. Or imagine the ordering messages come from the Internet, and you receive them with like cURL, netcat, MQTT, and so forth. And now you have to develop a program which operates some system by the messages. To debug the program, don't you hope that the messages always come with the completely same timing?
 
